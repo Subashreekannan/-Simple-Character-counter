@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Character Counter</title>
+</head>
+<body>
+
+  <h2>Type your message below:</h2>
+  <p>Maximum 200 characters</p>
+
+  <textarea id="message" rows="5" cols="40" placeholder="Type something..."></textarea>
+  <p id="counter">0 / 200 characters</p>
+  <p id="warning" style="color:red; display:none;">You have reached the character limit!</p>
+
+  <script>
+    // Get elements
+    var textarea = document.getElementById("message");
+    var counter = document.getElementById("counter");
+    var warning = document.getElementById("warning");
+    var maxLength = 200;
+
+    // Add event listener
+    textarea.addEventListener("input", function() {
+      var typedChars = textarea.value.length;
+
+      // Update counter text
+      counter.textContent = typedChars + " / " + maxLength + " characters";
+
+      // Check if user exceeds limit
+      if (typedChars >= maxLength) {
+        warning.style.display = "block"; // Show warning
+      } else {
+        warning.style.display = "none"; // Hide warning
+      }
+    });
+
+    // This event prevents typing when limit is reached
+    textarea.addEventListener("keypress", function(event) {
+      if (textarea.value.length >= maxLength) {
+        event.preventDefault();
+      }
+    });
+  </script>
+
+</body>
+</html>
